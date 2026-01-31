@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="text-center py-5">
+    <h1 class="display-1 fw-bold" id="timer-display">00:00</h1>
+    <h3 class="mb-4 text-muted">Current Task: {{ task.name }}</h3>
+
+    <div class="progress mb-4" style="height: 30px;">
+        <div id="progress-bar" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 100%"></div>
+    </div>
+
+    <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+        <button id="start-btn" class="btn btn-primary btn-lg px-5" onclick="startTimer({{ task.duration }})">スタート</button>
+        <a href="{{ url_for('mypage') }}" class="btn btn-outline-secondary btn-lg px-5">中断して戻る</a>
+    </div>
+</div>
+
+<script>
+    let timerInterval;
+
+    function startTimer(durationMinutes) {
+        let time = durationMinutes * 60;
+        const display = document.getElementById('timer-display');
+        const progressBar = document.getElementById('progress-bar');
+        const totalTime = time;
+
+        document.getElementById('start-btn').disabled = true;
+
+        timerInterval = setInterval(function () {
+            let minutes = parseInt(time / 60, 10);
+            let seconds = parseInt(time % 60, 10);
+
+            minutes = minutes < 10 ? "0" + minutes : minutes;
+            seconds = seconds < 10 ? "0" + seconds : seconds;
+
+            display.textContent = minutes + ":" + seconds;
+
+            // プログレスバーの更新
+            let percentage = (time / totalTime) * 100;
+            progressBar.style.width = percentage + "%";
+
+            if (--time < 0) {
+                clearInterval(timerInterval);
+                display.textContent = "完了！";
+                alert("お疲れ様でした！タスク完了です。");
+            }
+        }, 1000);
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">タスク診断・登録</h4>
+            </div>
+            <div class="card-body">
+                <form action="/diagnose" method="POST">
+                    <div class="mb-3">
+                        <label for="task_name" class="form-label">タスク名</label>
+                        <input type="text" class="form-control" id="task_name" name="task_name" required placeholder="例：レポート作成">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="duration" class="form-label">かかる時間（分）</label>
+                        <input type="number" class="form-control" id="duration" name="duration" required placeholder="60">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="priority" class="form-label">優先度</label>
+                        <select class="form-select" id="priority" name="priority">
+                            <option value="High">高（絶対やる）</option>
+                            <option value="Medium" selected>中（できればやる）</option>
+                            <option value="Low">低（隙間でやる）</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="deadline" class="form-label">期限（任意）</label>
+                        <input type="date" class="form-control" id="deadline" name="deadline">
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-success btn-lg">リストに追加してスケジュール作成</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
